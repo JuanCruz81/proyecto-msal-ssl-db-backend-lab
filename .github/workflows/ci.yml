@@ -1,12 +1,24 @@
-name: Mi Primer Pipeline
+name: PR Validation
 
 on:
   push:
+  pull_request:
 
 jobs:
-  hello:
+  validation:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Saludar
-        run: echo "Hola DevOps!"
+      - uses: actions/checkout@v4
+
+      - name: Mostrar rama
+        run: echo ${{ github.ref }}
+
+      - name: Simular Build
+        run: echo "Building..."
+
+      - name: Simular Tests
+        run: echo "Running tests..."
+
+      - name: Finalizado
+        run: echo "Pipeline OK"
