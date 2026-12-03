@@ -1,0 +1,12 @@
+name: Mi Primer Pipeline
+
+on:
+  push:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Saludar
+        run: echo "Hola DevOps!"
